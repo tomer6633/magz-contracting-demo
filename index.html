@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MAGZ Contracting — London's Trusted Painter & Property Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --primary:#0f1f3d;
+      --accent:#c9a84c;
+      --light:#f7f5f0;
+      --white:#ffffff;
+      --text:#1a1a2e;
+      --muted:#6b7280;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);padding-bottom:64px}
+
+    /* ── PAGE SYSTEM ── */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* ── TOPBAR ── */
+    .topbar{background:var(--primary);color:rgba(255,255,255,0.75);font-size:0.78rem;text-align:center;padding:0.45rem 1rem;letter-spacing:0.03em}
+    .topbar a{color:var(--accent);text-decoration:none}
+
+    /* ── NAV ── */
+    nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:2px solid var(--accent);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:62px;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+    .logo{font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:700;color:var(--primary);letter-spacing:0.04em;text-decoration:none}
+    .logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{text-decoration:none;color:var(--text);font-weight:500;font-size:0.9rem;letter-spacing:0.02em;transition:color 0.2s}
+    .nav-links a:hover{color:var(--accent)}
+    .mobile-call{display:none}
+
+    /* ── HERO ── */
+    .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:#0f1f3d}
+    .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1600&q=80');background-size:cover;background-position:center;opacity:0.22;transform:scale(1.05);transition:transform 8s ease}
+    .hero-bg.loaded{transform:scale(1)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,31,61,0.97) 0%,rgba(15,31,61,0.75) 60%,rgba(201,168,76,0.15) 100%)}
+    .hero-content{position:relative;z-index:2;padding:5rem 2.5rem 4rem;max-width:680px}
+    .hero-badge{display:inline-block;background:var(--accent);color:var(--primary);font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;padding:0.35rem 1rem;border-radius:2px;margin-bottom:1.5rem;text-transform:uppercase}
+    .hero h1{font-family:'Oswald',sans-serif;font-size:3.6rem;font-weight:700;color:var(--white);line-height:1.08;letter-spacing:0.01em;margin-bottom:1.2rem}
+    .hero h1 span{color:var(--accent)}
+    .hero p{color:rgba(255,255,255,0.8);font-size:1.05rem;line-height:1.7;margin-bottom:2rem;max-width:520px}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+    .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:var(--primary);font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;padding:1rem 2rem;border-radius:4px;text-decoration:none;transition:all 0.25s;border:2px solid var(--accent)}
+    .btn-primary:hover{background:transparent;color:var(--accent)}
+    .btn-outline{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--white);font-family:'Oswald',sans-serif;font-weight:600;font-size:1rem;letter-spacing:0.05em;padding:1rem 2rem;border-radius:4px;text-decoration:none;border:2px solid rgba(255,255,255,0.4);transition:all 0.25s}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-stats{display:flex;gap:2.5rem}
+    .stat-num{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--accent)}
+    .stat-label{font-size:0.75rem;color:rgba(255,255,255,0.6);letter-spacing:0.06em;text-transform:uppercase;margin-top:0.1rem}
+
+    /* ── TRUST BAR ── */
+    .trustbar{background:var(--accent);display:flex;align-items:center;justify-content:center;gap:2.5rem;padding:0.9rem 2rem;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:0.5rem;font-family:'Oswald',sans-serif;font-weight:600;font-size:0.85rem;color:var(--primary);letter-spacing:0.04em}
+    .trust-dot{width:5px;height:5px;background:var(--primary);border-radius:50%;opacity:0.4}
+
+    /* ── SECTIONS ── */
+    section{padding:5rem 2rem}
+    .section-title{font-family:'Oswald',sans-serif;font-size:2.4rem;font-weight:700;color:var(--primary);margin-bottom:0.6rem;letter-spacing:0.01em}
+    .section-sub{color:var(--muted);font-size:1rem;margin-bottom:3rem;max-width:560px}
+    .section-label{font-family:'Oswald',sans-serif;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;font-weight:700}
+
+    /* ── SERVICES ── */
+    .services{background:var(--light)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+    .service-card{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;border-top:3px solid transparent}
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 10px 32px rgba(0,0,0,0.13);border-top-color:var(--accent)}
+    .service-img{height:180px;overflow:hidden}
+    .service-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+    .service-card:hover .service-img img{transform:scale(1.06)}
+    .service-body{padding:1.4rem}
+    .service-body h3{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;color:var(--primary);margin-bottom:0.4rem}
+    .service-body p{font-size:0.88rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem}
+    .service-link{font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase}
+
+    /* ── REVIEW / SOCIAL PROOF ── */
+    .reviews{background:var(--primary)}
+    .reviews .section-title{color:var(--white)}
+    .reviews .section-sub{color:rgba(255,255,255,0.55)}
+    .star-rating{color:var(--accent);font-size:1.1rem;letter-spacing:0.08em;margin-bottom:0.4rem}
+    .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+    .review-card{background:rgba(255,255,255,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:1.8rem;transition:border-color 0.25s}
+    .review-card:hover{border-color:var(--accent)}
+    .review-text{font-size:0.95rem;color:rgba(255,255,255,0.85);line-height:1.7;font-style:italic;margin-bottom:1.2rem}
+    .review-author{font-family:'Oswald',sans-serif;font-size:0.85rem;font-weight:600;color:var(--accent);letter-spacing:0.05em}
+    .review-source{font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:0.2rem}
+    .rating-badge{display:flex;align-items:center;gap:1.5rem;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:8px;padding:1.5rem 2rem;max-width:400px;margin:0 auto 3rem}
+    .badge-num{font-family:'Oswald',sans-serif;font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1}
+    .badge-detail{display:flex;flex-direction:column;gap:0.25rem}
+    .badge-stars{color:var(--accent);font-size:1.2rem}
+    .badge-label{font-size:0.8rem;color:rgba(255,255,255,0.5);letter-spacing:0.04em}
+
+    /* ── WHY BRUCE ── */
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;margin:0 auto;align-items:center}
+    .why-visual{height:420px;border-radius:10px;overflow:hidden;position:relative}
+    .why-visual img{width:100%;height:100%;object-fit:cover}
+    .why-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,31,61,0.7) 0%,transparent 60%)}
+    .why-tag{position:absolute;bottom:1.5rem;left:1.5rem;background:var(--accent);color:var(--primary);font-family:'Oswald',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.08em;padding:0.4rem 0.9rem;border-radius:2px}
+    .why-list{list-style:none;margin-top:1rem}
+    .why-list li{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(0,0,0,0.07)}
+    .why-list li:last-child{border-bottom:none}
+    .why-icon{width:36px;height:36px;min-width:36px;background:var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-top:0.1rem}
+    .why-text h4{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:0.25rem}
+    .why-text p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+
+    /* ── CONTACT ── */
+    .contact{background:var(--light)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1100px;margin:0 auto}
+    .form-box{background:var(--white);border-radius:10px;padding:2.5rem;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
+    .form-box h3{font-family:'Oswald',sans-serif;font-size:1.5rem;color:var(--primary);margin-bottom:1.5rem}
+    .form-group{margin-bottom:1.2rem}
+    .form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.4rem;letter-spacing:0.03em}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:0.8rem 1rem;border:1.5px solid #e5e7eb;border-radius:6px;font-family:'Inter',sans-serif;font-size:0.9rem;transition:border-color 0.2s;outline:none;background:var(--white)}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+    .form-group textarea{height:100px;resize:vertical}
+    .btn-submit{width:100%;background:var(--primary);color:var(--white);font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.06em;padding:1rem;border:none;border-radius:6px;cursor:pointer;transition:background 0.25s}
+    .btn-submit:hover{background:var(--accent);color:var(--primary)}
+    .contact-info h3{font-family:'Oswald',sans-serif;font-size:1.5rem;color:var(--primary);margin-bottom:1.5rem}
+    .contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+    .contact-icon{width:42px;height:42px;min-width:42px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .contact-detail h4{font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--primary)}
+    .contact-detail p,.contact-detail a{font-size:0.88rem;color:var(--muted);text-decoration:none;line-height:1.7}
+    .contact-detail a:hover{color:var(--accent)}
+
+    /* ── FOOTER ── */
+    footer{background:var(--primary);color:rgba(255,255,255,0.5);text-align:center;padding:2rem;font-size:0.8rem;line-height:1.8}
+    footer strong{color:var(--accent)}
+
+    /* ── STICKY CTA ── */
+    .sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--accent);color:var(--primary);font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.06em;text-align:center;padding:1rem;text-decoration:none;box-shadow:0 -4px 20px rgba(0,0,0,0.2)}
+
+    /* ── SERVICE DETAIL PAGE ── */
+    .sp-back{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Oswald',sans-serif;font-size:0.85rem;font-weight:600;color:var(--accent);text-decoration:none;letter-spacing:0.06em;margin-bottom:1.5rem;cursor:pointer}
+    .sp-back:hover{opacity:0.75}
+    .sp-header{background:var(--primary);padding:4rem 2.5rem 3rem;position:relative;overflow:hidden}
+    .sp-header-bg{position:absolute;inset:0;opacity:0.15;background-size:cover;background-position:center}
+    .sp-header-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,31,61,0.98),rgba(15,31,61,0.75))}
+    .sp-header-content{position:relative;z-index:2;max-width:700px}
+    .sp-cat{font-family:'Oswald',sans-serif;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;font-weight:700}
+    .sp-title{font-family:'Oswald',sans-serif;font-size:2.8rem;font-weight:700;color:var(--white);margin-bottom:0.8rem;line-height:1.1}
+    .sp-price{display:inline-block;background:var(--accent);color:var(--primary);font-family:'Oswald',sans-serif;font-weight:700;font-size:1.1rem;padding:0.5rem 1.4rem;border-radius:4px;margin-top:0.5rem}
+    .sp-body{padding:3.5rem 2.5rem;max-width:800px;margin:0 auto}
+    .sp-desc{font-size:1.05rem;line-height:1.8;color:var(--muted);border-left:3px solid var(--accent);padding-left:1.5rem;margin-bottom:2.5rem}
+    .sp-includes h3{font-family:'Oswald',sans-serif;font-size:1.2rem;color:var(--primary);margin-bottom:1rem}
+    .sp-includes ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+    .sp-includes li{display:flex;align-items:center;gap:0.7rem;font-size:0.9rem;color:var(--text)}
+    .sp-includes li::before{content:'';width:8px;height:8px;min-width:8px;background:var(--accent);border-radius:50%}
+    .sp-cta-section{background:var(--primary);padding:3.5rem 2.5rem;text-align:center}
+    .sp-cta-section h2{font-family:'Oswald',sans-serif;font-size:2rem;color:var(--white);margin-bottom:0.5rem}
+    .sp-cta-section p{color:rgba(255,255,255,0.6);margin-bottom:2rem}
+    .sp-cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+    /* ── ANIMATIONS ── */
+    .fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
+    .fade-in.visible{opacity:1;transform:translateY(0)}
+    .fade-in-left{opacity:0;transform:translateX(-30px);transition:opacity 0.65s ease,transform 0.65s ease}
+    .fade-in-left.visible{opacity:1;transform:translateX(0)}
+    .fade-in-right{opacity:0;transform:translateX(30px);transition:opacity 0.65s ease,transform 0.65s ease}
+    .fade-in-right.visible{opacity:1;transform:translateX(0)}
+
+    /* ── TABLET ── */
+    @media(max-width:900px){
+      .why-grid{grid-template-columns:1fr;gap:2.5rem}
+      .form-grid{grid-template-columns:1fr;gap:2rem}
+      .sp-includes ul{grid-template-columns:1fr}
+      .sp-cta-btns{flex-direction:column;align-items:center}
+    }
+
+    /* ── MOBILE ── */
+    @media(max-width:768px){
+      nav{padding:0 1.2rem;height:58px}
+      .nav-links{display:none}
+      .mobile-call{display:flex;align-items:center;gap:0.5rem;background:var(--accent);color:var(--primary);padding:0.5rem 1rem;border-radius:4px;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.85rem}
+      .topbar{font-size:0.72rem;padding:0.4rem 0.8rem}
+      .hero{min-height:auto;padding:0}
+      .hero-content{padding:3.5rem 1.4rem 3rem}
+      .hero h1{font-size:2.6rem}
+      .hero p{font-size:0.93rem}
+      .hero-btns{flex-direction:column;align-items:stretch}
+      .btn-primary,.btn-outline{justify-content:center;padding:0.9rem 1.4rem}
+      .hero-stats{gap:1.5rem;flex-wrap:wrap;justify-content:center}
+      .stat-num{font-size:1.5rem}
+      .stat-label{font-size:0.68rem}
+      .trustbar{gap:0.8rem 1.5rem;padding:0.8rem 1rem}
+      .trust-item{font-size:0.78rem}
+      .trust-dot{display:none}
+      section{padding:3.5rem 1.2rem}
+      .section-title{font-size:1.9rem}
+      .services-grid{grid-template-columns:1fr;gap:1rem}
+      .why-grid{grid-template-columns:1fr;gap:2rem}
+      .why-visual{height:200px}
+      .form-grid{grid-template-columns:1fr}
+      .form-box{padding:1.5rem}
+      .reviews-grid{grid-template-columns:1fr}
+      .sticky-cta{display:block}
+      body{padding-bottom:62px}
+      .sp-header{padding:2.5rem 1.2rem 2rem}
+      .sp-title{font-size:2rem}
+      .sp-body{padding:2.5rem 1.2rem}
+      .sp-includes ul{grid-template-columns:1fr}
+      .sp-cta-section{padding:2.5rem 1.2rem}
+      .sp-cta-btns{flex-direction:column;align-items:stretch}
+      .sp-cta-btns .btn-primary,.sp-cta-btns .btn-outline{justify-content:center}
+      footer{font-size:0.76rem;padding:1.5rem 1rem}
+    }
+
+    @media(max-width:380px){
+      .hero h1{font-size:2rem}
+      .section-title{font-size:1.6rem}
+      .sp-title{font-size:1.7rem}
+      .hero-badge{font-size:0.65rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ MAIN PAGE ══════════════ -->
+<div id="page-main" class="page active">
+
+  <div class="topbar">
+    Serving London, ON & Surrounding Areas &nbsp;|&nbsp; Call or Text: <a href="tel:2265593182">(226) 559-3182</a>
+  </div>
+
+  <nav>
+    <a class="logo" href="#"><span>MAGZ</span> CONTRACTING</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#contact">Get a Quote</a></li>
+    </ul>
+    <a class="mobile-call" href="tel:2265593182">📞 Call Bruce</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">London, Ontario's Trusted Trades Pro</div>
+      <h1>Quality Work.<br/><span>Done Right</span><br/>By Bruce.</h1>
+      <p>From flawless interior painting to spotless pressure washing — MAGZ Contracting delivers honest craftsmanship and a 5-star experience every single time.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="tel:2265593182">📞 Get a Free Quote</a>
+        <a class="btn-outline" href="#services">See Our Work</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">5.0</div>
+          <div class="stat-label">Star Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div>
+          <div class="stat-num">24hr</div>
+          <div class="stat-label">Quote Turnaround</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trustbar">
+    <div class="trust-item">5-Star Rated on Google</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">Free Estimates</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">Fully Insured</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">Owner-Operated</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">London, ON Based</div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="section-label fade-in">What We Do</div>
+      <h2 class="section-title fade-in">Our Services</h2>
+      <p class="section-sub fade-in">Every job handled personally by Bruce — no subcontractors, no shortcuts.</p>
+      <div class="services-grid">
+        <div class="service-card fade-in" onclick="showPage('page-painting')">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80" alt="Interior Painting" loading="lazy"/></div>
+          <div class="service-body">
+            <h3>Interior & Exterior Painting</h3>
+            <p>From living rooms to full commercial spaces — clean lines, premium paint, zero mess left behind.</p>
+            <div class="service-link">View Details →</div>
+          </div>
+        </div>
+        <div class="service-card fade-in" onclick="showPage('page-lawn')">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Lawn Maintenance" loading="lazy"/></div>
+          <div class="service-body">
+            <h3>Lawn Maintenance</h3>
+            <p>Regular cuts, edging, seasonal cleanup — your lawn looking sharp all year round.</p>
+            <div class="service-link">View Details →</div>
+          </div>
+        </div>
+        <div class="service-card fade-in" onclick="showPage('page-pressure')">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80" alt="Pressure Washing" loading="lazy"/></div>
+          <div class="service-body">
+            <h3>Pressure Washing</h3>
+            <p>Driveways, decks, siding, fences — we blast away years of grime and make it look brand new.</p>
+            <div class="service-link">View Details →</div>
+          </div>
+        </div>
+        <div class="service-card fade-in" onclick="showPage('page-snow')">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1612208695882-02f2322b7fee?w=600&q=80" alt="Snow Removal" loading="lazy"/></div>
+          <div class="service-body">
+            <h3>Snow Removal</h3>
+            <p>Reliable, on-time snow clearing for driveways and walkways all season long.</p>
+            <div class="service-link">View Details →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="section-label fade-in" style="color:rgba(255,255,255,0.5)">What London Says</div>
+      <h2 class="section-title fade-in">Real Reviews. Real People.</h2>
+      <p class="section-sub fade-in">Don't take our word for it — here's what clients across London, ON are saying about Bruce.</p>
+      <div class="rating-badge fade-in">
+        <div class="badge-num">5.0</div>
+        <div class="badge-detail">
+          <div class="badge-stars">★★★★★</div>
+          <div class="badge-label">Average Google Rating</div>
+          <div class="badge-label">100+ Verified Reviews</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card fade-in">
+          <div class="star-rating">★★★★★</div>
+          <p class="review-text">"Bruce did a great job painting a large open space in my townhouse. I would recommend without hesitation! Great communication and the finish was spotless."</p>
+          <div class="review-author">Sarah M.</div>
+          <div class="review-source">Google Review — London, ON</div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="star-rating">★★★★★</div>
+          <p class="review-text">"Hired MAGZ for exterior pressure washing and lawn cleanup. Bruce showed up on time, worked fast, and left everything looking incredible. Will definitely call again."</p>
+          <div class="review-author">James T.</div>
+          <div class="review-source">Google Review — London, ON</div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="star-rating">★★★★★</div>
+          <p class="review-text">"Super professional and great pricing. Bruce painted our entire main floor and we couldn't be happier. Honest, reliable, and the quality speaks for itself."</p>
+          <div class="review-author">Linda R.</div>
+          <div class="review-source">Yelp Review — London, ON</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY BRUCE -->
+  <section id="why">
+    <div class="why-grid">
+      <div class="why-visual fade-in-left">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Bruce at work"/>
+        <div class="why-overlay"></div>
+        <div class="why-tag">Owner-Operated Since Day One</div>
+      </div>
+      <div class="fade-in-right">
+        <div class="section-label">Why Choose MAGZ</div>
+        <h2 class="section-title">Why London Trusts Bruce</h2>
+        <ul class="why-list">
+          <li>
+            <div class="why-icon">🤝</div>
+            <div class="why-text">
+              <h4>Owner Does the Work</h4>
+              <p>Bruce personally shows up to every job — no crews, no strangers. You know exactly who's in your home.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-icon">💬</div>
+            <div class="why-text">
+              <h4>5-Star Communication</h4>
+              <p>Quick responses, clear timelines, no ghosting. Bruce keeps you in the loop from quote to completion.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-icon">💰</div>
+            <div class="why-text">
+              <h4>Honest Pricing</h4>
+              <p>Free quotes, fair rates, no surprise invoices. What Bruce quotes is what you pay.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-icon">🛡️</div>
+            <div class="why-text">
+              <h4>Fully Insured</h4>
+              <p>Properly insured for all residential and commercial work — total peace of mind for you.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="section-label fade-in">Get In Touch</div>
+      <h2 class="section-title fade-in">Get Your Free Quote</h2>
+      <p class="section-sub fade-in">Call, text, or fill out the form below. Bruce responds within 24 hours.</p>
+      <div class="form-grid">
+        <div class="form-box fade-in">
+          <h3>Request a Quote</h3>
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(226) 000-0000"/></div>
+          <div class="form-group"><label>Service Needed</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Interior Painting</option>
+              <option>Exterior Painting</option>
+              <option>Lawn Maintenance</option>
+              <option>Pressure Washing</option>
+              <option>Snow Removal</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Details</label><textarea placeholder="Tell Bruce what you need..."></textarea></div>
+          <button class="btn-submit">Send Quote Request</button>
+        </div>
+        <div class="contact-info fade-in">
+          <h3>Contact Bruce Directly</h3>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-detail">
+              <h4>Call or Text</h4>
+              <a href="tel:2265593182">(226) 559-3182</a>
+              <p>Mon–Sat, 7am–8pm</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail">
+              <h4>Based In</h4>
+              <p>London, Ontario<br/>Serving Byron, Westmount & All of London</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⚡</div>
+            <div class="contact-detail">
+              <h4>Fast Turnaround</h4>
+              <p>Free quote within 24 hours<br/>Most jobs booked within the week</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>MAGZ Contracting Paint & Lawn Services Inc.</strong><br/>
+    London, Ontario &nbsp;|&nbsp; <a href="tel:2265593182" style="color:var(--accent);text-decoration:none">(226) 559-3182</a><br/>
+    Interior & Exterior Painting · Lawn Maintenance · Pressure Washing · Snow Removal<br/>
+    <span style="font-size:0.72rem;opacity:0.5;display:block;margin-top:0.8rem">Demo site created for illustrative purposes.</span>
+  </footer>
+
+  <a class="sticky-cta" href="tel:2265593182">📞 Tap to Call Bruce — Free Quote</a>
+
+</div><!-- end page-main -->
+
+
+<!-- ══════════════ SERVICE PAGE: PAINTING ══════════════ -->
+<div id="page-painting" class="page">
+  <div class="topbar">MAGZ Contracting &nbsp;|&nbsp; <a href="tel:2265593182">(226) 559-3182</a></div>
+  <nav>
+    <a class="logo" href="#" onclick="showPage('page-main');return false"><span>MAGZ</span> CONTRACTING</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('page-main');return false">Home</a></li>
+      <li><a href="tel:2265593182">Call Bruce</a></li>
+    </ul>
+    <a class="mobile-call" href="tel:2265593182">📞 Call Bruce</a>
+  </nav>
+  <div class="sp-header">
+    <div class="sp-header-bg" style="background-image:url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1200&q=80')"></div>
+    <div class="sp-header-overlay"></div>
+    <div class="sp-header-content">
+      <a class="sp-back" onclick="showPage('page-main')">← Back to Services</a>
+      <div class="sp-cat">Trade Contractor · London, ON</div>
+      <div class="sp-title">Interior & Exterior Painting</div>
+      <div class="sp-price">Starting at $350 · Free Estimate</div>
+    </div>
+  </div>
+  <div class="sp-body">
+    <p class="sp-desc">"Bruce did a great job painting a large open space in my townhouse. I would recommend without hesitation!" — real Google review from London, ON. That's the standard Bruce holds himself to on every single job.</p>
+    <div class="sp-includes">
+      <h3>What's Included</h3>
+      <ul>
+        <li>Free in-home estimate</li>
+        <li>Interior & exterior coverage</li>
+        <li>Premium paint brands used</li>
+        <li>Full prep & surface repair</li>
+        <li>Drop cloths & full protection</li>
+        <li>Clean lines & edges guaranteed</li>
+        <li>Residential & commercial</li>
+        <li>Same-week availability</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sp-cta-section">
+    <h2>Ready to Refresh Your Space?</h2>
+    <p>Call or text Bruce for a free quote — most jobs booked within the week.</p>
+    <div class="sp-cta-btns">
+      <a class="btn-primary" href="tel:2265593182">📞 Call Bruce Now</a>
+      <a class="btn-outline" onclick="showPage('page-main')" style="cursor:pointer;color:#fff;border-color:rgba(255,255,255,0.4)">See All Services</a>
+    </div>
+  </div>
+  <a class="sticky-cta" href="tel:2265593182">📞 Call Bruce — Free Painting Quote</a>
+</div>
+
+
+<!-- ══════════════ SERVICE PAGE: LAWN ══════════════ -->
+<div id="page-lawn" class="page">
+  <div class="topbar">MAGZ Contracting &nbsp;|&nbsp; <a href="tel:2265593182">(226) 559-3182</a></div>
+  <nav>
+    <a class="logo" href="#" onclick="showPage('page-main');return false"><span>MAGZ</span> CONTRACTING</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('page-main');return false">Home</a></li>
+      <li><a href="tel:2265593182">Call Bruce</a></li>
+    </ul>
+    <a class="mobile-call" href="tel:2265593182">📞 Call Bruce</a>
+  </nav>
+  <div class="sp-header">
+    <div class="sp-header-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80')"></div>
+    <div class="sp-header-overlay"></div>
+    <div class="sp-header-content">
+      <a class="sp-back" onclick="showPage('page-main')">← Back to Services</a>
+      <div class="sp-cat">Property Maintenance · London, ON</div>
+      <div class="sp-title">Lawn Maintenance</div>
+      <div class="sp-price">Starting at $60/cut · Free Estimate</div>
+    </div>
+  </div>
+  <div class="sp-body">
+    <p class="sp-desc">Consistent, reliable lawn care all season long — Bruce shows up when he says he will, every time. No missed weeks, no excuses. Just a clean lawn you're proud of.</p>
+    <div class="sp-includes">
+      <h3>What's Included</h3>
+      <ul>
+        <li>Weekly or bi-weekly cuts</li>
+        <li>Edging & trimming</li>
+        <li>Clipping cleanup</li>
+        <li>Seasonal lawn cleanup</li>
+        <li>Leaf removal</li>
+        <li>Garden bed tidying</li>
+        <li>Flexible scheduling</li>
+        <li>Residential & commercial</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sp-cta-section">
+    <h2>Keep Your Lawn Looking Sharp</h2>
+    <p>Text Bruce for a free estimate — same-week service available in London, ON.</p>
+    <div class="sp-cta-btns">
+      <a class="btn-primary" href="tel:2265593182">📞 Call Bruce Now</a>
+      <a class="btn-outline" onclick="showPage('page-main')" style="cursor:pointer;color:#fff;border-color:rgba(255,255,255,0.4)">See All Services</a>
+    </div>
+  </div>
+  <a class="sticky-cta" href="tel:2265593182">📞 Call Bruce — Lawn Estimate</a>
+</div>
+
+
+<!-- ══════════════ SERVICE PAGE: PRESSURE WASHING ══════════════ -->
+<div id="page-pressure" class="page">
+  <div class="topbar">MAGZ Contracting &nbsp;|&nbsp; <a href="tel:2265593182">(226) 559-3182</a></div>
+  <nav>
+    <a class="logo" href="#" onclick="showPage('page-main');return false"><span>MAGZ</span> CONTRACTING</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('page-main');return false">Home</a></li>
+      <li><a href="tel:2265593182">Call Bruce</a></li>
+    </ul>
+    <a class="mobile-call" href="tel:2265593182">📞 Call Bruce</a>
+  </nav>
+  <div class="sp-header">
+    <div class="sp-header-bg" style="background-image:url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1200&q=80')"></div>
+    <div class="sp-header-overlay"></div>
+    <div class="sp-header-content">
+      <a class="sp-back" onclick="showPage('page-main')">← Back to Services</a>
+      <div class="sp-cat">Exterior Cleaning · London, ON</div>
+      <div class="sp-title">Pressure Washing</div>
+      <div class="sp-price">Starting at $150 · Free Estimate</div>
+    </div>
+  </div>
+  <div class="sp-body">
+    <p class="sp-desc">Years of grime, mold, and staining gone in a single visit. Bruce uses professional-grade equipment to restore driveways, decks, fences, and siding to like-new condition.</p>
+    <div class="sp-includes">
+      <h3>What's Included</h3>
+      <ul>
+        <li>Driveway & walkway cleaning</li>
+        <li>Deck & patio washing</li>
+        <li>Fence & siding cleaning</li>
+        <li>Roof soft washing available</li>
+        <li>Mold & algae treatment</li>
+        <li>Professional equipment</li>
+        <li>Eco-friendly solutions</li>
+        <li>Same-day results</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sp-cta-section">
+    <h2>Make It Look Brand New</h2>
+    <p>Call Bruce for a free pressure washing estimate in London, ON.</p>
+    <div class="sp-cta-btns">
+      <a class="btn-primary" href="tel:2265593182">📞 Call Bruce Now</a>
+      <a class="btn-outline" onclick="showPage('page-main')" style="cursor:pointer;color:#fff;border-color:rgba(255,255,255,0.4)">See All Services</a>
+    </div>
+  </div>
+  <a class="sticky-cta" href="tel:2265593182">📞 Call Bruce — Pressure Wash Quote</a>
+</div>
+
+
+<!-- ══════════════ SERVICE PAGE: SNOW REMOVAL ══════════════ -->
+<div id="page-snow" class="page">
+  <div class="topbar">MAGZ Contracting &nbsp;|&nbsp; <a href="tel:2265593182">(226) 559-3182</a></div>
+  <nav>
+    <a class="logo" href="#" onclick="showPage('page-main');return false"><span>MAGZ</span> CONTRACTING</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('page-main');return false">Home</a></li>
+      <li><a href="tel:2265593182">Call Bruce</a></li>
+    </ul>
+    <a class="mobile-call" href="tel:2265593182">📞 Call Bruce</a>
+  </nav>
+  <div class="sp-header">
+    <div class="sp-header-bg" style="background-image:url('https://images.unsplash.com/photo-1612208695882-02f2322b7fee?w=1200&q=80')"></div>
+    <div class="sp-header-overlay"></div>
+    <div class="sp-header-content">
+      <a class="sp-back" onclick="showPage('page-main')">← Back to Services</a>
+      <div class="sp-cat">Winter Services · London, ON</div>
+      <div class="sp-title">Snow Removal</div>
+      <div class="sp-price">Seasonal Contracts Available · Free Estimate</div>
+    </div>
+  </div>
+  <div class="sp-body">
+    <p class="sp-desc">London winters are no joke. Bruce offers reliable, on-time snow clearing so you never wake up stuck in the driveway or worried about liability on your walkways.</p>
+    <div class="sp-includes">
+      <h3>What's Included</h3>
+      <ul>
+        <li>Driveway clearing</li>
+        <li>Walkway & steps shoveling</li>
+        <li>Salt/ice melt application</li>
+        <li>After-storm response</li>
+        <li>Seasonal contracts</li>
+        <li>Per-visit options</li>
+        <li>Residential & commercial</li>
+        <li>Reliable every storm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sp-cta-section">
+    <h2>Ready for a London Winter?</h2>
+    <p>Lock in your seasonal snow removal contract with Bruce before the season fills up.</p>
+    <div class="sp-cta-btns">
+      <a class="btn-primary" href="tel:2265593182">📞 Call Bruce Now</a>
+      <a class="btn-outline" onclick="showPage('page-main')" style="cursor:pointer;color:#fff;border-color:rgba(255,255,255,0.4)">See All Services</a>
+    </div>
+  </div>
+  <a class="sticky-cta" href="tel:2265593182">📞 Call Bruce — Snow Removal Quote</a>
+</div>
+
+
+<script>
+  // ── PAGE ROUTER ──
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    observeFadeIns();
+  }
+
+  // ── HERO PARALLAX BG ──
+  window.addEventListener('load',()=>{
+    const bg = document.getElementById('heroBg');
+    if(bg) bg.classList.add('loaded');
+  });
+  window.addEventListener('scroll',()=>{
+    const bg = document.getElementById('heroBg');
+    if(bg){ const y = window.scrollY * 0.3; bg.style.transform = `scale(1) translateY(${y}px)`; }
+  });
+
+  // ── FADE IN ON SCROLL ──
+  function observeFadeIns(){
+    const els = document.querySelectorAll('.fade-in,.fade-in-left,.fade-in-right');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.12});
+    els.forEach(el=>{ el.classList.remove('visible'); io.observe(el); });
+  }
+  observeFadeIns();
+</script>
+</body>
+</html>
